@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Growth Calculator</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .buttons button {
+        flex: 1 1 100px;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background: #007bff;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .buttons button:hover {
+        background: #0056b3;
+      }
+
+      #result {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background: #28a745;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      @media (max-width: 600px) {
+        .buttons button {
+          flex: 1 1 45%;
+        }
+
+        th,
+        td {
+          font-size: 14px;
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Daily Growth Calculator (31 Days)</h2>
+
+      <div class="input-group">
+        <input type="number" id="amount" placeholder="Enter Amount" />
+      </div>
+
+      <div class="buttons">
+        <button onclick="calculate(10)">10%</button>
+        <button onclick="calculate(20)">20%</button>
+        <button onclick="calculate(30)">30%</button>
+        <button onclick="calculate(40)">40%</button>
+        <button onclick="calculate(45)">45%</button>
+        <button onclick="calculate(50)">50%</button>
+        <button onclick="calculate(60)">60%</button>
+        <button onclick="calculate(70)">70%</button>
+        <button onclick="calculate(80)">80%</button>
+        <button onclick="calculate(90)">90%</button>
+        <button onclick="calculate(100)">100%</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function calculate(percent) {
+        let amount = parseFloat(document.getElementById("amount").value);
+
+        if (isNaN(amount) || amount <= 0) {
+          alert("Please enter a valid amount");
+          return;
+        }
+
+        let current = amount;
+
+        let html = `
+        <h3>${percent}% Daily Growth (31 Days)</h3>
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>Amount</th>
+            </tr>
+    `;
+
+        for (let day = 1; day <= 31; day++) {
+          current *= 1 + percent / 100;
+
+          html += `
+        <tr>
+            <td>${day}</td>
+            <td>${current.toFixed(2)}</td>
+        </tr>
+        `;
+        }
+
+        html += "</table>";
+
+        document.getElementById("result").innerHTML = html;
+      }
+    </script>
+  </body>
+</html>
